@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mood Thought Generator</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Poppins', sans-serif;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        transition: 0.5s ease;
+    }
+
+    .container {
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(20px);
+        padding: 40px;
+        border-radius: 25px;
+        width: 420px;
+        text-align: center;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        color: white;
+    }
+
+    h1 {
+        margin-bottom: 25px;
+    }
+
+    select {
+        padding: 12px;
+        border-radius: 12px;
+        border: none;
+        width: 100%;
+        font-size: 16px;
+        margin-bottom: 20px;
+        outline: none;
+    }
+
+    button {
+        padding: 12px 30px;
+        border-radius: 30px;
+        border: none;
+        background: white;
+        color: #6a11cb;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        transform: scale(1.07);
+        background: #ffe6fa;
+    }
+
+    .thought {
+        margin-top: 30px;
+        font-size: 18px;
+        min-height: 80px;
+        opacity: 0;
+        transition: opacity 0.5s ease;
+    }
+
+    .show {
+        opacity: 1;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>✨ Tell Me Your Mood</h1>
+
+    <select id="mood" onchange="generateThought()">
+        <option value="">-- Select Mood --</option>
+        <option value="happy">😊 Happy</option>
+        <option value="sad">😔 Sad</option>
+        <option value="motivated">🔥 Motivated</option>
+        <option value="tired">😴 Tired</option>
+        <option value="romantic">❤️ Romantic</option>
+    </select>
+
+    <button onclick="generateThought()">New Thought</button>
+
+    <div class="thought" id="thoughtBox"></div>
+</div>
+
+<script>
+    const thoughts = {
+        happy: [
+            "Happiness looks beautiful on you today!",
+            "Keep smiling, it confuses the world.",
+            "Sunshine lives inside you.",
+            "Your laugh is your superpower.",
+            "Collect moments, not worries.",
+            "You deserve all the good things coming your way."
+        ],
+        sad: [
+            "It's okay to feel lost sometimes.",
+            "Even the darkest night ends with sunrise.",
+            "Storms don't last forever.",
+            "You are stronger than you think.",
+            "Healing takes time, and that's okay.",
+            "This feeling is temporary."
+        ],
+        motivated: [
+            "Push yourself, because no one else will.",
+            "Dream big. Start small. Act now.",
+            "Discipline creates freedom.",
+            "Success starts with self-belief.",
+            "Your only limit is you.",
+            "Do it scared, but do it anyway."
+        ],
+        tired: [
+            "Rest if you must, but don’t quit.",
+            "Even machines need recharge.",
+            "Pause. Breathe. Continue.",
+            "Slow progress is still progress.",
+            "Take a break, you earned it.",
+            "Refuel your energy."
+        ],
+        romantic: [
+            "Love is felt in the little things.",
+            "You make ordinary moments magical.",
+            "Some hearts understand silently.",
+            "Love is a beautiful kind of chaos.",
+            "Every love story is special.",
+            "You are someone's favorite notification."
+        ]
+    };
+
+    function generateThought() {
+        const mood = document.getElementById("mood").value;
+        const thoughtBox = document.getElementById("thoughtBox");
+
+        if (!mood) {
+            thoughtBox.innerHTML = "";
+            thoughtBox.classList.remove("show");
+            return;
+        }
+
+        const randomIndex = Math.floor(Math.random() * thoughts[mood].length);
+        const randomThought = thoughts[mood][randomIndex];
+
+        thoughtBox.classList.remove("show");
+        setTimeout(() => {
+            thoughtBox.innerHTML = randomThought;
+            thoughtBox.classList.add("show");
+        }, 200);
+    }
+</script>
+
+</body>
+</html>
